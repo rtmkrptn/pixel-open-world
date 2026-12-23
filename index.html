@@ -105,7 +105,18 @@ body::after {
 	opacity: 0.7;
 	pointer-events: none;
 }
+.admin body::after {
+	content: 'Tab: admin panel, Shift+R: start over';
+	top: auto;
+	bottom: 4px;
+	right: auto;
+	left: 8px;
+}
 </style>
+<script>
+/* Панель проверки есть только у того, кто открыл сайт с ?admin. См. ui/test_panel.gd. */
+if (new URLSearchParams(location.search).has('admin')) document.documentElement.classList.add('admin');
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -124,7 +135,7 @@ body::after {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":6861060,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":18728332,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
